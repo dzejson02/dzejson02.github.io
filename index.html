@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Poznaj Dżejsona — studenta psychologii, człowieka z poczuciem humoru i własnym spojrzeniem na codzienność.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dżejson — kilka rzeczy o mnie">
+  <meta property="og:description" content="Mały, osobisty zakątek internetu. Bez algorytmu, za to z miejscem na rozmowę.">
+  <title>Dżejson — kilka rzeczy o mnie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="topbar">
+    <a class="wordmark" href="#start" aria-label="Dżejson — strona główna">Dżejson<span>.</span></a>
+    <nav aria-label="Nawigacja główna">
+      <a href="#o-mnie">O mnie</a><a href="#zajawki">Zajawki</a><a href="#wartosci">Wartości</a><a class="nav-cta" href="#kontakt">Przywitaj się <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="start" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MAŁY, OSOBISTY ZAKĄTEK INTERNETU</p>
+        <h1 id="hero-title">Cześć,<br>jestem <em data-name>Dżejson</em><span class="period">.</span></h1>
+        <p class="hero-tagline" data-tagline>[ Wstaw swoje krótkie, charakterystyczne hasło ]</p>
+        <p class="hero-intro">Student psychologii i — jak głosi moja nieoficjalna wizytówka — <strong>profesjonalny miłośnik alkoholu</strong>. Zawodowo jeszcze niepotwierdzone. Towarzysko: zależy od komisji.</p>
+        <div class="hero-meta"><span data-age>[ wiek ]</span><span class="meta-separator">✳</span><span data-location>[ miasto ]</span></div>
+        <a class="button button-dark" href="#o-mnie">Poznajmy się bliżej <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-visual">
+        <div class="photo-slot photo-hero" data-photo="portrait" role="img" aria-label="Miejsce na portret Dżejsona">
+          <span class="photo-index">01 / PORTRET</span><span class="photo-placeholder"><span class="placeholder-icon" aria-hidden="true">＋</span>Twoje zdjęcie tutaj</span>
+        </div>
+        <figcaption class="image-caption"><span>na żywo, nie przez algorytm</span><span>✳</span></figcaption>
+        <span class="hero-sticker" aria-hidden="true">raczej<br>spoko<br>gość ↘</span>
+      </figure>
+      <div class="hero-bottom-note">PRZEWIŃ, JEŚLI LUBISZ POZNAWAĆ LUDZI <span aria-hidden="true">↓</span></div>
+    </section>
+
+    <section class="intro-section section-wrap" id="o-mnie" aria-labelledby="about-title">
+      <div class="section-label"><span>01</span><span>KRÓTKO O MNIE</span></div>
+      <div class="intro-grid">
+        <h2 class="display-title" id="about-title">Nie tylko<br><em>ładne zdjęcie.</em></h2>
+        <div class="intro-text"><p class="lead" data-bio>[ Tu wpisz kilka zdań o sobie — po swojemu, bez pisania listu motywacyjnego. ]</p><p>Studiuję psychologię, więc ciekawi mnie, co ludzi napędza. Nie oznacza to, że będę analizować każde Twoje zdanie. Chyba że poprosisz. Albo powiesz, że „nic się nie stało”.</p><p>Podobno dobrze mieć dystans do siebie. Mam — tylko czasem muszę go chwilę poszukać.</p></div>
+      </div>
+      <div class="detail-strip" id="detail-strip" aria-label="Kilka faktów o mnie"></div>
+    </section>
+
+    <section class="interests-section" id="zajawki" aria-labelledby="interests-title">
+      <div class="section-wrap">
+        <div class="section-label"><span>02</span><span>RZECZY, KTÓRE MNIE CIESZĄ</span></div>
+        <div class="section-heading"><h2 class="display-title" id="interests-title">Poza trybem<br><em>„co tam?”</em></h2><p>Parę tematów, przy których łatwo stracić poczucie czasu. Albo przynajmniej godzinę.</p></div>
+        <div class="interest-grid" id="interest-grid"></div>
+      </div>
+    </section>
+
+    <section class="weekend-section section-wrap" aria-labelledby="weekend-title">
+      <div class="section-label"><span>03</span><span>MOJA MAŁA CODZIENNOŚĆ</span></div>
+      <div class="weekend-grid">
+        <div class="weekend-copy"><h2 class="display-title" id="weekend-title">Dobre życie<br>składa się z<br><em>małych rzeczy.</em></h2><p class="lead" data-weekend>[ Opisz swój idealny wolny dzień — nawet jeśli zaczyna się od „jeszcze pięć minut”. ]</p><a class="text-link" href="#lodo">Przejdź do pytań <span aria-hidden="true">↘</span></a></div>
+        <figure class="photo-slot photo-weekend" data-photo="everyday" role="img" aria-label="Miejsce na zdjęcie z codzienności"><span class="photo-index">02 / ZWYKŁA CHWILA</span><span class="photo-placeholder"><span class="placeholder-icon" aria-hidden="true">＋</span>Twoja codzienność tutaj</span></figure>
+        <div class="weekend-notes" id="weekend-notes"></div>
+      </div>
+    </section>
+
+    <section class="values-section" id="wartosci" aria-labelledby="values-title">
+      <div class="section-wrap values-wrap">
+        <div class="section-label"><span>04</span><span>CO JEST DLA MNIE WAŻNE</span></div>
+        <div class="values-heading"><h2 class="display-title" id="values-title">Green flags,<br><em>po ludzku.</em></h2><p>Nie mam listy wymagań z arkusza kalkulacyjnego. Lubię za to relacje, w których można być sobą — i rozmawiać, kiedy coś jest nie tak.</p></div>
+        <div class="values-list" id="values-list"></div>
+      </div>
+    </section>
+
+    <section class="looking-section section-wrap" aria-labelledby="looking-title">
+      <div class="section-label"><span>05</span><span>CZEGO SZUKAM</span></div>
+      <div class="looking-grid"><h2 class="display-title" id="looking-title">Nie ideału.<br><em>Połączenia.</em></h2><div class="looking-copy"><p class="lead" data-looking>[ Opowiedz, jakiej relacji szukasz i co dla Ciebie znaczy dobra więź. ]</p><p>Fajnie, jeśli razem można śmiać się z głupot, rozmawiać o ważnych sprawach i czasem po prostu pomilczeć. Resztę lepiej sprawdzić w rozmowie niż w formularzu.</p></div></div>
+      <div class="pull-quote"><span class="quote-mark">“</span><p>Najlepsze znajomości zaczynają się od ciekawości, a nie od idealnego bio.</p><span class="quote-credit">— MOJA TEORIA, JESZCZE BEZ PUBLIKACJI NAUKOWEJ</span></div>
+    </section>
+
+    <section class="icebreaker-section" id="lodo" aria-labelledby="ice-title">
+      <div class="section-wrap ice-wrap">
+        <div class="section-label"><span>06</span><span>PRZEŁAMMY LODY</span></div>
+        <div class="ice-grid"><div><h2 class="display-title" id="ice-title">Twoja kolej<br>na <em>pytanie.</em></h2><p>Wybierz jedno, odpowiedz, a potem odbij piłeczkę.</p><button class="button button-outline" id="random-question" type="button">Wylosuj pytanie <span aria-hidden="true">⤨</span></button></div><div class="question-card" aria-live="polite"><span class="question-label">PYTANIE NA ROZGRZEWKĘ</span><p id="question-text">Morze czy góry — i dlaczego akurat to drugie?</p><span class="question-number" id="question-number">01</span></div></div>
+      </div>
+    </section>
+
+    <section class="gallery-section section-wrap" aria-labelledby="gallery-title">
+      <div class="section-label"><span>07</span><span>KILKA KADRÓW</span></div>
+      <div class="section-heading gallery-heading"><h2 class="display-title" id="gallery-title">Album bez<br><em>filtra na życie.</em></h2><p>Portrety, wyjazdy i zwykłe momenty. Wstaw tu zdjęcia, które naprawdę są Twoje.</p></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section class="contact-section" id="kontakt" aria-labelledby="contact-title">
+      <div class="section-wrap contact-wrap"><p class="eyebrow"><span class="eyebrow-dot"></span>TERAZ TWOJA KOLEJ</p><h2 id="contact-title">No to,<br><em>cześć?</em></h2><p class="contact-copy">Jeśli coś Cię zaciekawiło, napisz. Możesz zacząć od odpowiedzi na pytanie, od własnego pytania albo od klasycznego „hej” — wszystkie opcje są legalne.</p><a class="button button-light" data-contact-link href="mailto:[wstaw-swoj-email]">Przywitaj się <span aria-hidden="true">↗</span></a><div class="social-links" id="social-links"></div><span class="contact-doodle" aria-hidden="true">miło<br>Cię tu<br>widzieć ✳</span></div>
+    </section>
+  </main>
+  <footer class="footer"><a class="wordmark" href="#start">Dżejson<span>.</span></a><span>Zrobione z ciekawości, nie przez algorytm.</span><a href="#start">Na górę ↑</a></footer>
+</body>
+</html>
