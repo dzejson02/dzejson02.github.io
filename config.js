@@ -12,12 +12,12 @@ window.PROFILE = {
     "[ dodaj swoją zajawkę ]"
   ],
   photos: [
-    { src: "images/julka-portret.jpg", alt: "Julka na tle drzew", caption: "ostatnio złapałam słońce" },
-    { src: "images/julka-basen.jpg", alt: "Julka w basenie", caption: "mam w sobie trochę lato" },
-    { src: "images/julka-hiszpania.jpg", alt: "Julka w Hiszpanii", caption: "zapach miasta i urlop" },
-    { src: "images/julka-basen-kola.jpg", alt: "Julka w basenie z leżakiem", caption: "pięć minut odpoczynku" },
-    { src: "images/julka-lezak.jpg", alt: "Julka na leżaku", caption: "lubię znać kierunek" },
-    { src: "images/julka-drink.jpg", alt: "Julka z drinkiem", caption: "dobre rozmowy trwają dłużej" }
+    { src: "images/julka-portret.jpg", alt: "Julka na tle drzew", caption: "Miło Cię poznać." },
+    { src: "images/julka-basen.jpg", alt: "Julka w basenie", caption: "Trochę letniego klimatu." },
+    { src: "images/julka-hiszpania.jpg", alt: "Julka w Hiszpanii", caption: "Pocztówka z wyjazdu." },
+    { src: "images/julka-basen-kola.jpg", alt: "Julka w basenie z leżakiem", caption: "Chwila na ochłodę." },
+    { src: "images/julka-lezak.jpg", alt: "Julka na leżaku", caption: "Słoneczny kadr." },
+    { src: "images/julka-drink.jpg", alt: "Julka z drinkiem", caption: "Wieczorne wyjście." }
   ],
   instagramUrl: "https://www.instagram.com/jacki_ewicz?evlk=MWM1NXB4dnZ3ZHdzYg"
 };
