@@ -23,14 +23,6 @@
     }
   }
 
-  const tags = $("#tags");
-  if (tags) {
-    tags.innerHTML = (profile.tags || [])
-      .filter((tag) => !isPlaceholder(tag))
-      .map((tag) => `<span>${String(tag).replace(/[<>"&]/g, "")}</span>`)
-      .join("");
-  }
-
   const instagram = $("#instagram-link");
   if (instagram && isPlaceholder(profile.instagramUrl)) {
     instagram.classList.add("is-placeholder");
@@ -43,10 +35,18 @@
   const dots = $("#carousel-dots");
   const photos = (profile.photos || []).filter((photo) => photo.src && !isPlaceholder(photo.src));
   let current = 0;
+  let autoplayTimer;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pauseAutoplay = () => window.clearTimeout(autoplayTimer);
+  const scheduleAutoplay = () => {
+    pauseAutoplay();
+    if (photos.length < 2 || reducedMotion || document.hidden) return;
+    autoplayTimer = window.setTimeout(() => showSlide(current + 1), 5000);
+  };
 
   if (slides) {
     slides.innerHTML = photos.map((photo, index) => `
-      <figure class="slide${index === 0 ? " is-active is-entering" : ""}" aria-hidden="${index === 0 ? "false" : "true"}">
+      <figure class="slide${index === 0 ? " is-active" : ""}" aria-hidden="${index === 0 ? "false" : "true"}">
         <img src="${photo.src.replace(/[<>"']/g, "")}" alt="${photo.alt || `Zdjęcie Julki ${index + 1}`}" draggable="false" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
       </figure>
     `).join("");
@@ -71,14 +71,9 @@
     current = nextIndex;
 
     slides?.querySelectorAll(".slide").forEach((slide, index) => {
-      slide.classList.remove("is-entering", "is-reverse");
       slide.classList.toggle("is-active", index === current);
+      slide.classList.toggle("is-reverse", direction < 0);
       slide.setAttribute("aria-hidden", index === current ? "false" : "true");
-      if (index === current) {
-        void slide.offsetWidth;
-        slide.classList.add("is-entering");
-        slide.classList.toggle("is-reverse", direction < 0);
-      }
     });
     dots?.querySelectorAll("button").forEach((dot, index) => {
       dot.classList.toggle("is-active", index === current);
@@ -97,6 +92,7 @@
       caption.textContent = photos[current].caption || photos[current].alt || "";
       caption.classList.add("is-entering");
     }
+    scheduleAutoplay();
   };
 
   let suppressHitClick = false;
@@ -113,14 +109,18 @@
   let dragStartY = 0;
   let dragging = false;
   let dragDistance = 0;
+  let captureTarget = null;
 
   story?.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    pauseAutoplay();
     dragStartX = event.clientX;
     dragStartY = event.clientY;
     dragDistance = 0;
     dragging = true;
-    story.setPointerCapture?.(event.pointerId);
+    story.classList.add("is-dragging");
+    captureTarget = event.target;
+    captureTarget.setPointerCapture?.(event.pointerId);
   });
 
   story?.addEventListener("pointermove", (event) => {
@@ -129,6 +129,10 @@
     const dy = event.clientY - dragStartY;
     if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) {
       dragging = false;
+      story.classList.remove("is-dragging");
+      const activeImage = slides?.querySelector(".slide.is-active img");
+      if (activeImage) activeImage.style.transform = "";
+      scheduleAutoplay();
       return;
     }
     dragDistance = dx;
@@ -142,20 +146,40 @@
   story?.addEventListener("pointerup", (event) => {
     if (!dragging) return;
     dragging = false;
+    story.classList.remove("is-dragging");
     const activeImage = slides?.querySelector(".slide.is-active img");
     if (activeImage) activeImage.style.transform = "";
-    story.releasePointerCapture?.(event.pointerId);
+    captureTarget?.releasePointerCapture?.(event.pointerId);
+    captureTarget = null;
     if (Math.abs(dragDistance) > 48) {
       suppressHitClick = true;
       showSlide(current + (dragDistance < 0 ? 1 : -1));
       window.setTimeout(() => { suppressHitClick = false; }, 350);
+    } else {
+      scheduleAutoplay();
     }
   });
 
   story?.addEventListener("pointercancel", () => {
     dragging = false;
+    story.classList.remove("is-dragging");
     const activeImage = slides?.querySelector(".slide.is-active img");
     if (activeImage) activeImage.style.transform = "";
+    captureTarget = null;
+    scheduleAutoplay();
+  });
+
+  story?.addEventListener("mouseenter", pauseAutoplay);
+  story?.addEventListener("mouseleave", scheduleAutoplay);
+  story?.addEventListener("focusin", pauseAutoplay);
+  story?.addEventListener("focusout", () => {
+    window.setTimeout(() => {
+      if (!story.contains(document.activeElement)) scheduleAutoplay();
+    }, 0);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseAutoplay();
+    else scheduleAutoplay();
   });
 
   document.addEventListener("keydown", (event) => {

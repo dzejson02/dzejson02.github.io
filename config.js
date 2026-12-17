@@ -7,10 +7,6 @@ window.PROFILE = {
   age: "24",
   location: "[ miasto ]",
   bio: "Cześć, jestem Julka. Mam 24 lata i studiuję psychologię. Lubię prawdziwe rozmowy, spokojne chwile i spontaniczne wyjścia — takie, które zostają w pamięci na długo.",
-  tags: [
-    "psychologia",
-    "24 lata"
-  ],
   photos: [
     { src: "images/julka-portret.jpg", alt: "Julka na tle drzew", caption: "Miło Cię poznać." },
     { src: "images/julka-basen.jpg", alt: "Julka w basenie", caption: "Trochę letniego klimatu." },
