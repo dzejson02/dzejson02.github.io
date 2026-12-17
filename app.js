@@ -1,75 +1,87 @@
 (() => {
   "use strict";
+
   const profile = window.PROFILE || {};
   const $ = (selector, root = document) => root.querySelector(selector);
-  const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const isPlaceholder = (value) => !value || /^\[.*\]$/.test(String(value).trim());
-  const setText = (selector, value, fallback) => {
+
+  const setText = (selector, value) => {
     const node = $(selector);
-    if (node) node.textContent = isPlaceholder(value) ? fallback : value;
-  };
-  const photoMarkup = (src, alt, label, index, className = "") => {
-    const safeSrc = escapeHTML(src);
-    const safeAlt = escapeHTML(alt || label);
-    const content = !isPlaceholder(src)
-      ? `<img src="${safeSrc}" alt="${safeAlt}" loading="lazy">`
-      : `<span class="photo-placeholder"><span class="placeholder-icon" aria-hidden="true">＋</span>${escapeHTML(label)}</span>`;
-    return `<div class="photo-slot ${className}" role="${!isPlaceholder(src) ? "img" : "img"}" aria-label="${safeAlt}"><span class="photo-index">${escapeHTML(index)} / ${escapeHTML(label)}</span>${content}</div>`;
+    if (node && !isPlaceholder(value)) node.textContent = value;
   };
 
-  setText("[data-name]", profile.name, "[ imię lub pseudonim ]");
-  setText("[data-age]", profile.age, "[ wiek ]");
-  setText("[data-location]", profile.location, "[ miasto ]");
-  setText("[data-tagline]", profile.tagline, "[ Twoje krótkie hasło ]");
-  setText("[data-bio]", profile.bio, "[ Napisz kilka zdań o sobie. ]");
-  setText("[data-weekend]", profile.weekend, "[ Opisz swój idealny wolny dzień. ]");
-  setText("[data-looking]", profile.lookingFor, "[ Opowiedz, jakiej relacji szukasz. ]");
+  setText("[data-name]", profile.name);
+  setText("[data-age]", profile.age);
+  setText("[data-bio]", profile.bio);
 
-  const heroPhoto = $("[data-photo='portrait']");
-  if (heroPhoto && !isPlaceholder(profile.heroPhoto)) {
-    const img = document.createElement("img");
-    img.src = profile.heroPhoto;
-    img.alt = profile.heroPhotoAlt || `Portret: ${profile.name || "ja"}`;
-    img.fetchPriority = "high";
-    heroPhoto.prepend(img);
+  const location = $("[data-location]");
+  if (location) {
+    if (!profile.location || /^\[.*\]$/.test(String(profile.location).trim())) {
+      location.hidden = true;
+    } else {
+      location.textContent = profile.location;
+    }
   }
 
-  const details = $("#detail-strip");
-  if (details) details.innerHTML = (profile.details || []).map((item) => `<div class="detail-item"><b>${escapeHTML(item.value)}</b><span>${escapeHTML(item.label)}</span></div>`).join("");
+  const tags = $("#tags");
+  if (tags) {
+    tags.innerHTML = (profile.tags || [])
+      .filter((tag) => !isPlaceholder(tag))
+      .map((tag) => `<span>${String(tag).replace(/[<>"&]/g, "")}</span>`)
+      .join("");
+  }
 
-  const interests = $("#interest-grid");
-  if (interests) interests.innerHTML = (profile.interests || []).map((item, index) => `<article class="interest-card"><div class="interest-image photo-slot" role="img" aria-label="${escapeHTML(item.photoAlt || item.title)}">${!isPlaceholder(item.photo) ? `<img src="${escapeHTML(item.photo)}" alt="${escapeHTML(item.photoAlt || item.title)}" loading="lazy">` : `<span class="photo-index">0${index + 1} / ZAINTERESOWANIA</span><span class="photo-placeholder"><span class="placeholder-icon" aria-hidden="true">＋</span>${escapeHTML(item.photoAlt || "Dodaj własne zdjęcie")}</span>`}</div><span class="card-number">0${index + 1}</span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p></article>`).join("");
+  const instagram = $("#instagram-link");
+  if (instagram && isPlaceholder(profile.instagramUrl)) {
+    instagram.classList.add("is-placeholder");
+    instagram.removeAttribute("target");
+  } else if (instagram) {
+    instagram.href = profile.instagramUrl;
+  }
 
-  const everyday = $("#weekend-notes");
-  if (everyday) everyday.innerHTML = (profile.everyday || []).map((text, index) => `<div class="weekend-note"><span>0${index + 1} / MAŁA RZECZ</span><p>${escapeHTML(text)}</p></div>`).join("");
+  const slides = $("#slides");
+  const dots = $("#carousel-dots");
+  const photos = (profile.photos || []).filter((photo) => photo.src && !isPlaceholder(photo.src));
+  let current = 0;
 
-  const values = $("#values-list");
-  if (values) values.innerHTML = (profile.values || []).map((item, index) => `<article class="value-item"><span class="value-symbol" aria-hidden="true">✳ 0${index + 1}</span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p></article>`).join("");
+  if (slides) {
+    slides.innerHTML = photos.map((photo, index) => `
+      <figure class="slide${index === 0 ? " is-active" : ""}" aria-hidden="${index === 0 ? "false" : "true"}">
+        <img src="${photo.src.replace(/[<>"']/g, "")}" alt="${photo.alt || `Zdjęcie Julki ${index + 1}`}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      </figure>
+    `).join("");
+  }
 
-  const gallery = $("#gallery-grid");
-  if (gallery) gallery.innerHTML = (profile.gallery || []).map((item, index) => {
-    const label = item.label || `ZDJĘCIE ${index + 1}`;
-    const image = !isPlaceholder(item.photo)
-      ? `<img src="${escapeHTML(item.photo)}" alt="${escapeHTML(item.photoAlt || label)}" loading="lazy">`
-      : `<span class="photo-placeholder"><span class="placeholder-icon" aria-hidden="true">＋</span>${escapeHTML(item.photoAlt || "Dodaj własne zdjęcie")}</span>`;
-    return `<div class="gallery-slot photo-slot" role="img" aria-label="${escapeHTML(item.photoAlt || label)}"><span class="photo-index">0${index + 1} / ${escapeHTML(label)}</span>${image}</div>`;
-  }).join("");
+  if (dots) {
+    dots.innerHTML = photos.map((_, index) =>
+      `<button type="button" class="${index === 0 ? "is-active" : ""}" aria-label="Przejdź do zdjęcia ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`
+    ).join("");
+  }
 
-  const questions = profile.questions || [];
-  let lastQuestion = -1;
-  const questionText = $("#question-text");
-  const questionNumber = $("#question-number");
-  const questionButton = $("#random-question");
-  if (questionButton && questions.length) questionButton.addEventListener("click", () => {
-    let next = Math.floor(Math.random() * questions.length);
-    if (questions.length > 1) while (next === lastQuestion) next = Math.floor(Math.random() * questions.length);
-    lastQuestion = next;
-    questionText.textContent = questions[next];
-    questionNumber.textContent = String(next + 1).padStart(2, "0");
-  });
+  const showSlide = (next) => {
+    if (!photos.length) return;
+    current = (next + photos.length) % photos.length;
+    slides?.querySelectorAll(".slide").forEach((slide, index) => {
+      slide.classList.toggle("is-active", index === current);
+      slide.setAttribute("aria-hidden", index === current ? "false" : "true");
+    });
+    dots?.querySelectorAll("button").forEach((dot, index) => {
+      dot.classList.toggle("is-active", index === current);
+      dot.setAttribute("aria-current", index === current ? "true" : "false");
+    });
+  };
 
-  const contactLink = $("[data-contact-link]");
-  if (contactLink && !isPlaceholder(profile.contactEmail)) contactLink.href = `mailto:${profile.contactEmail}`;
-  const socials = $("#social-links");
-  if (socials) socials.innerHTML = (profile.socials || []).filter((item) => !isPlaceholder(item.url)).map((item) => `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)} ↗</a>`).join("");
+  $(".carousel-prev")?.addEventListener("click", () => showSlide(current - 1));
+  $(".carousel-next")?.addEventListener("click", () => showSlide(current + 1));
+  dots?.querySelectorAll("button").forEach((dot, index) => dot.addEventListener("click", () => showSlide(index)));
+
+  const carousel = $(".carousel");
+  let touchStart = 0;
+  carousel?.addEventListener("touchstart", (event) => {
+    touchStart = event.changedTouches[0].screenX;
+  }, { passive: true });
+  carousel?.addEventListener("touchend", (event) => {
+    const distance = event.changedTouches[0].screenX - touchStart;
+    if (Math.abs(distance) > 45) showSlide(current + (distance < 0 ? 1 : -1));
+  }, { passive: true });
 })();
