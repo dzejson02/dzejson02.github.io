@@ -6,10 +6,10 @@ window.PROFILE = {
   name: "Julka",
   age: "24",
   location: "[ miasto ]",
-  bio: "Hej, jestem Julka. Mam 24 lata i studiuję psychologię. Mam do ludzi i świata trochę zdrowej ciekawości — i lubię rozmowy, które nie zaczynają się od „co tam?”",
+  bio: "Cześć, jestem Julka. Mam 24 lata i studiuję psychologię. Lubię prawdziwe rozmowy, spokojne chwile i spontaniczne wyjścia — takie, które zostają w pamięci na długo.",
   tags: [
     "psychologia",
-    "[ dodaj swoją zajawkę ]"
+    "24 lata"
   ],
   photos: [
     { src: "images/julka-portret.jpg", alt: "Julka na tle drzew", caption: "Miło Cię poznać." },

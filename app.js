@@ -52,6 +52,12 @@
     `).join("");
   }
 
+  photos.forEach((photo, index) => {
+    if (index === 0) return;
+    const preload = new Image();
+    preload.src = photo.src;
+  });
+
   if (dots) {
     dots.innerHTML = photos.map((_, index) =>
       `<button type="button" class="${index === 0 ? "is-active" : ""}" aria-label="Przejdź do zdjęcia ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`
@@ -60,7 +66,10 @@
 
   const showSlide = (next) => {
     if (!photos.length) return;
-    current = (next + photos.length) % photos.length;
+    const nextIndex = (next + photos.length) % photos.length;
+    const direction = nextIndex === (current + 1) % photos.length ? 1 : -1;
+    current = nextIndex;
+
     slides?.querySelectorAll(".slide").forEach((slide, index) => {
       slide.classList.remove("is-entering", "is-reverse");
       slide.classList.toggle("is-active", index === current);
@@ -68,7 +77,7 @@
       if (index === current) {
         void slide.offsetWidth;
         slide.classList.add("is-entering");
-        slide.classList.toggle("is-reverse", next < current);
+        slide.classList.toggle("is-reverse", direction < 0);
       }
     });
     dots?.querySelectorAll("button").forEach((dot, index) => {
@@ -90,24 +99,64 @@
     }
   };
 
-  $(".story-hit-prev")?.addEventListener("click", () => showSlide(current - 1));
-  $(".story-hit-next")?.addEventListener("click", () => showSlide(current + 1));
+  let suppressHitClick = false;
+  $(".story-hit-prev")?.addEventListener("click", () => {
+    if (!suppressHitClick) showSlide(current - 1);
+  });
+  $(".story-hit-next")?.addEventListener("click", () => {
+    if (!suppressHitClick) showSlide(current + 1);
+  });
   dots?.querySelectorAll("button").forEach((dot, index) => dot.addEventListener("click", () => showSlide(index)));
 
   const story = $("#story");
-  let touchStart = 0;
-  let touchY = 0;
-  story?.addEventListener("touchstart", (event) => {
-    touchStart = event.changedTouches[0].screenX;
-    touchY = event.changedTouches[0].screenY;
-  }, { passive: true });
-  story?.addEventListener("touchend", (event) => {
-    const distance = event.changedTouches[0].screenX - touchStart;
-    const distanceY = event.changedTouches[0].screenY - touchY;
-    if (Math.abs(distance) > 45 && Math.abs(distance) > Math.abs(distanceY)) {
-      showSlide(current + (distance < 0 ? 1 : -1));
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragging = false;
+  let dragDistance = 0;
+
+  story?.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
+    dragDistance = 0;
+    dragging = true;
+    story.setPointerCapture?.(event.pointerId);
+  });
+
+  story?.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - dragStartX;
+    const dy = event.clientY - dragStartY;
+    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) {
+      dragging = false;
+      return;
     }
-  }, { passive: true });
+    dragDistance = dx;
+    const activeImage = slides?.querySelector(".slide.is-active img");
+    if (activeImage) {
+      const resistance = Math.max(-38, Math.min(38, dx * 0.12));
+      activeImage.style.transform = `translateX(${resistance}px) scale(1.025)`;
+    }
+  });
+
+  story?.addEventListener("pointerup", (event) => {
+    if (!dragging) return;
+    dragging = false;
+    const activeImage = slides?.querySelector(".slide.is-active img");
+    if (activeImage) activeImage.style.transform = "";
+    story.releasePointerCapture?.(event.pointerId);
+    if (Math.abs(dragDistance) > 48) {
+      suppressHitClick = true;
+      showSlide(current + (dragDistance < 0 ? 1 : -1));
+      window.setTimeout(() => { suppressHitClick = false; }, 350);
+    }
+  });
+
+  story?.addEventListener("pointercancel", () => {
+    dragging = false;
+    const activeImage = slides?.querySelector(".slide.is-active img");
+    if (activeImage) activeImage.style.transform = "";
+  });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") showSlide(current - 1);
