@@ -18,30 +18,49 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <main class="page-shell">
-    <article class="profile-card" aria-labelledby="profile-name">
-      <section class="carousel" aria-label="Zdjęcia Julki">
-        <div class="slides" id="slides"></div>
-        <button class="carousel-arrow carousel-prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
-        <button class="carousel-arrow carousel-next" type="button" aria-label="Następne zdjęcie">›</button>
-        <div class="carousel-dots" id="carousel-dots" aria-label="Wybierz zdjęcie"></div>
-      </section>
+  <main class="experience" aria-labelledby="profile-name">
+    <header class="experience-top" aria-label="Nagłówek profilu">
+      <a class="monogram" href="#" aria-label="Powrót na początek">J.</a>
+      <div class="top-meta">
+        <span>PROFIL</span>
+        <span id="photo-counter">01 / 06</span>
+      </div>
+    </header>
 
-      <section class="profile-info">
-        <div class="name-row">
-          <h1 id="profile-name"><span data-name>Julka</span><span class="age" data-age>24</span></h1>
-          <span class="status-dot" title="Profil aktywny" aria-label="Profil aktywny"></span>
-        </div>
-        <p class="location" data-location>[ miasto ]</p>
-        <p class="intro" data-bio>Hej, jestem Julka. Mam 24 lata i studiuję psychologię. Mam do ludzi i świata trochę zdrowej ciekawości — i lubię rozmowy, które nie zaczynają się od „co tam?”</p>
+    <section class="story" id="story" aria-label="Zdjęcia i historia Julki">
+      <div class="slides" id="slides"></div>
+      <div class="image-shade" aria-hidden="true"></div>
+
+      <button class="story-hit story-hit-prev" type="button" aria-label="Poprzednie zdjęcie"></button>
+      <button class="story-hit story-hit-next" type="button" aria-label="Następne zdjęcie"></button>
+
+      <div class="story-mark" aria-hidden="true">
+        <span id="story-number">01</span>
+        <span class="story-rule"></span>
+        <span>JULKA</span>
+      </div>
+
+      <p class="story-caption" id="story-caption" aria-live="polite"></p>
+
+      <div class="carousel-dots" id="carousel-dots" aria-label="Wybierz zdjęcie"></div>
+      <p class="swipe-cue" aria-hidden="true"><span>PRZEWIŃ</span><span class="swipe-line"></span></p>
+    </section>
+
+    <section class="profile-panel" aria-label="O Julce">
+      <div class="profile-heading">
+        <h1 id="profile-name"><span data-name>Julka</span><span class="age" data-age>24</span></h1>
+        <span class="verified" aria-label="Profil aktywny"><span></span></span>
+      </div>
+      <p class="intro" data-bio>Hej, jestem Julka. Mam 24 lata i studiuję psychologię. Mam do ludzi i świata trochę zdrowej ciekawości — i lubię rozmowy, które nie zaczynają się od „co tam?”</p>
+      <div class="profile-actions">
         <div class="tags" id="tags" aria-label="Informacje o Julce"></div>
-        <a class="instagram-button" id="instagram-link" href="#" target="_blank" rel="noopener noreferrer">
+        <a class="instagram-button" id="instagram-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Otwórz Instagram Julki">
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
-          <span>Zobacz Instagram</span>
+          <span>Instagram</span>
           <span aria-hidden="true">↗</span>
         </a>
-      </section>
-    </article>
+      </div>
+    </section>
   </main>
 </body>
 </html>

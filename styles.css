@@ -1,11 +1,9 @@
 :root {
-  --page: #f3f1ee;
-  --card: #ffffff;
-  --ink: #202022;
-  --muted: #76727b;
-  --line: #e8e5e2;
-  --accent: #b84c5d;
-  --accent-dark: #963747;
+  --ink: #171717;
+  --paper: #f2efe8;
+  --white: #fffdf9;
+  --accent: #f0d8bb;
+  --green: #5e9a78;
 }
 
 * { box-sizing: border-box; }
@@ -13,52 +11,98 @@
 html, body { margin: 0; min-height: 100%; }
 
 body {
-  background:
-    radial-gradient(circle at 15% 15%, rgba(184, 76, 93, 0.07), transparent 24rem),
-    var(--page);
+  background: #d8d3c9;
   color: var(--ink);
   font-family: "DM Sans", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-.page-shell {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
 
-.profile-card {
-  width: min(430px, 100%);
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid rgba(32, 32, 34, 0.06);
-  border-radius: 24px;
-  box-shadow: 0 24px 70px rgba(43, 36, 38, 0.14);
-}
-
-.carousel {
+.experience {
   position: relative;
-  height: min(58vh, 540px);
-  min-height: 420px;
-  background: #ddd8d4;
+  width: 100%;
+  min-height: 100svh;
+  max-width: 520px;
+  margin: 0 auto;
   overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.13);
 }
 
-.slides, .slide { position: absolute; inset: 0; }
+.experience-top {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  animation: top-enter 700ms 180ms both cubic-bezier(.2,.75,.25,1);
+}
+
+.monogram {
+  color: inherit;
+  text-decoration: none;
+  font: 700 24px/1 "Manrope", sans-serif;
+  letter-spacing: -0.08em;
+  pointer-events: auto;
+}
+
+.top-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+.story {
+  position: relative;
+  height: 68svh;
+  min-height: 430px;
+  max-height: 680px;
+  overflow: hidden;
+  background: #2a2b29;
+  isolation: isolate;
+}
+
+.slides, .slide {
+  position: absolute;
+  inset: 0;
+}
 
 .slide {
   margin: 0;
+  overflow: hidden;
   opacity: 0;
-  transform: scale(1.015);
-  transition: opacity 260ms ease, transform 500ms ease;
   pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transform: scale(1.04);
+  transition: opacity 150ms ease;
 }
 
 .slide.is-active {
   opacity: 1;
-  transform: scale(1);
   pointer-events: auto;
+  transform: scale(1);
+}
+
+.slide.is-entering {
+  animation: image-reveal 900ms cubic-bezier(.76,0,.24,1) both;
+}
+
+.slide.is-entering.is-reverse {
+  animation-name: image-reveal-reverse;
 }
 
 .slide img {
@@ -66,175 +110,319 @@ body {
   height: 100%;
   display: block;
   object-fit: cover;
+  user-select: none;
+  filter: saturate(0.92) contrast(1.04);
 }
 
-.carousel::after {
-  content: "";
+.slide.is-active img { animation: image-breathe 8s ease-out both; }
+
+.image-shade {
   position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.28));
+  z-index: 4;
+  inset: 48% 0 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 9, 8, 0.72) 100%);
   pointer-events: none;
 }
 
-.carousel-arrow {
+.story::after {
+  content: "";
   position: absolute;
-  z-index: 3;
-  top: 50%;
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
-  font: 500 28px/38px "Manrope", sans-serif;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 180ms ease, transform 180ms ease;
-  transform: translateY(-50%);
+  z-index: 5;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-width: 0 1px;
+  pointer-events: none;
 }
 
-.carousel:hover .carousel-arrow,
-.carousel:focus-within .carousel-arrow { opacity: 1; }
+.story-hit {
+  position: absolute;
+  z-index: 8;
+  top: 72px;
+  bottom: 70px;
+  width: 50%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
 
-.carousel-prev { left: 12px; }
-.carousel-next { right: 12px; }
-.carousel-arrow:hover { transform: translateY(-50%) scale(1.05); }
+.story-hit-prev { left: 0; }
+.story-hit-next { right: 0; }
+
+.story-mark {
+  position: absolute;
+  z-index: 7;
+  right: 18px;
+  bottom: 58px;
+  display: grid;
+  grid-template-columns: auto 34px auto;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  animation: mark-enter 700ms 500ms both;
+}
+
+.story-rule { height: 1px; background: rgba(255, 255, 255, 0.75); }
+
+.story-caption {
+  position: absolute;
+  z-index: 7;
+  left: 20px;
+  bottom: 46px;
+  max-width: 250px;
+  margin: 0;
+  color: #fff;
+  font: 600 21px/1.12 "Manrope", sans-serif;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.22);
+}
+
+.story-caption.is-entering { animation: caption-enter 650ms 180ms both cubic-bezier(.2,.75,.25,1); }
 
 .carousel-dots {
   position: absolute;
-  z-index: 4;
-  top: 14px;
-  left: 12px;
-  right: 12px;
+  z-index: 9;
+  top: 16px;
+  left: 18px;
+  right: 18px;
   display: flex;
-  gap: 5px;
+  gap: 4px;
+  pointer-events: none;
+  mix-blend-mode: difference;
 }
 
 .carousel-dots button {
-  height: 3px;
+  height: 2px;
   flex: 1;
   padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: auto;
   cursor: pointer;
-  transition: background 180ms ease;
+  transition: flex 300ms ease, background 300ms ease;
 }
 
-.carousel-dots button.is-active { background: #fff; }
+.carousel-dots button.is-active {
+  flex: 2.4;
+  background: #fff;
+}
 
-.profile-info { padding: 22px 24px 24px; }
+.swipe-cue {
+  position: absolute;
+  z-index: 7;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  animation: cue-fade 4s 1.2s both;
+}
 
-.name-row {
+.swipe-line {
+  position: relative;
+  width: 23px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+}
+
+.swipe-line::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 1px;
+  background: #fff;
+  animation: swipe-line 1.8s ease-in-out infinite;
+}
+
+.profile-panel {
+  position: relative;
+  z-index: 10;
+  min-height: 32svh;
+  padding: 20px 20px 18px;
+  background: var(--paper);
+  border-radius: 26px 26px 0 0;
+  margin-top: -20px;
+  animation: panel-enter 700ms 280ms both cubic-bezier(.2,.75,.25,1);
+}
+
+.profile-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
 }
 
 h1 {
   margin: 0;
-  font: 700 32px/1.05 "Manrope", Arial, sans-serif;
-  letter-spacing: -0.045em;
+  font: 700 34px/1 "Manrope", Arial, sans-serif;
+  letter-spacing: -0.065em;
 }
 
 .age {
-  margin-left: 9px;
-  color: var(--muted);
+  margin-left: 8px;
+  color: #77736b;
   font-weight: 500;
 }
 
-.status-dot {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 auto;
-  border: 3px solid #fff;
+.verified {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b5b09f;
   border-radius: 50%;
-  background: #55b88c;
-  box-shadow: 0 0 0 1px #d8e9df;
 }
 
-.location {
-  margin: 7px 0 14px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.location:not(:empty)::before {
-  content: "⌖";
-  margin-right: 5px;
-  color: var(--accent);
+.verified span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
 }
 
 .intro {
-  max-width: 34rem;
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.55;
+  max-width: 440px;
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: #514f49;
+}
+
+.profile-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 16px;
+  gap: 6px;
+  min-height: 48px;
+  align-items: center;
 }
 
 .tags span {
-  padding: 7px 10px;
-  border: 1px solid var(--line);
+  padding: 7px 9px;
+  border: 1px solid #d3cebf;
   border-radius: 999px;
-  background: #faf9f7;
-  color: #68646a;
-  font-size: 12px;
-  font-weight: 600;
+  color: #67645d;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .instagram-button {
-  height: 52px;
-  margin-top: 20px;
+  height: 48px;
+  min-width: 142px;
   display: grid;
-  grid-template-columns: 24px 1fr 18px;
+  grid-template-columns: 21px 1fr 14px;
   align-items: center;
-  gap: 10px;
-  border-radius: 14px;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 999px;
   background: var(--ink);
   color: #fff;
   text-decoration: none;
-  padding: 0 16px;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
-  transition: background 180ms ease, transform 180ms ease;
+  transition: transform 180ms ease, background 180ms ease;
 }
 
 .instagram-button svg {
-  width: 21px;
-  height: 21px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
 }
 
 .instagram-button span:last-child { justify-self: end; }
-.instagram-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
-.instagram-button.is-placeholder { opacity: 0.55; pointer-events: none; }
+.instagram-button:active { transform: scale(0.96); }
+.instagram-button.is-placeholder { opacity: 0.5; pointer-events: none; }
 
-@media (max-width: 540px) {
-  .page-shell { min-height: 100svh; padding: 0; place-items: start; }
-  .profile-card { width: 100%; min-height: 100svh; border: 0; border-radius: 0; box-shadow: none; }
-  .carousel { height: 56svh; min-height: 390px; max-height: 560px; }
-  .carousel-arrow { opacity: 1; width: 38px; height: 38px; }
-  .profile-info { padding: 20px 20px 24px; }
-  h1 { font-size: 30px; }
+@keyframes image-reveal {
+  0% { clip-path: inset(0 100% 0 0); transform: scale(1.08); }
+  100% { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+
+@keyframes image-reveal-reverse {
+  0% { clip-path: inset(0 0 0 100%); transform: scale(1.08); }
+  100% { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+
+@keyframes image-breathe {
+  0% { transform: scale(1.035) translateX(-0.5%); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+@keyframes top-enter {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mark-enter {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes caption-enter {
+  from { opacity: 0; transform: translateY(12px); clip-path: inset(100% 0 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+}
+
+@keyframes cue-fade {
+  0%, 20% { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+
+@keyframes swipe-line {
+  0% { transform: translateX(-8px); }
+  60%, 100% { transform: translateX(23px); }
+}
+
+@media (min-height: 780px) and (max-width: 520px) {
+  .story { height: 70svh; max-height: 620px; }
+  .profile-panel { min-height: 30svh; }
 }
 
 @media (max-width: 360px) {
-  .carousel { min-height: 350px; }
-  .profile-info { padding-inline: 16px; }
-  .intro { font-size: 14.5px; }
+  .experience-top { height: 64px; }
+  .story { height: 62svh; min-height: 380px; }
+  .profile-panel { padding: 17px 16px 14px; }
+  h1 { font-size: 30px; }
+  .intro { font-size: 13.5px; }
+  .profile-actions { grid-template-columns: 1fr 48px; }
+  .instagram-button { min-width: 48px; grid-template-columns: 21px 1fr; }
+  .instagram-button span { display: none; }
+  .instagram-button span:last-child { display: block; }
+}
+
+@media (min-width: 521px) {
+  body { padding: 18px 0; }
+  .experience { min-height: calc(100svh - 36px); border-radius: 24px; }
+  .story { height: min(68svh, 620px); }
+  .profile-panel { border-radius: 26px 26px 24px 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide, .carousel-arrow, .instagram-button { transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
